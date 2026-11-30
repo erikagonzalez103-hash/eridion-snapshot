@@ -250,43 +250,41 @@ tr.yoy-total td.r{color:#C8963E}
 //  position + top customers, update the DATA block below, commit.
 // ═══════════════════════════════════════════════════════════════════════
 const DATA = {
-  asOf: '2026-11-03',
-  xeroSynced: '2026-11-03',          // Xero cash-basis P&L export date
+  asOf: '2026-11-30',
+  xeroSynced: '2026-11-30',          // Xero cash-basis P&L pull date (Xero analytics last refreshed Nov 25)
   currentYear: 2026,
   monthsElapsed: 10,                 // months of 2026 with data (Jan–Oct)
   annualGoal: 1000000,               // Erika's stated $1MM goal
 
-  cashOnHand: 36655,                 // Xero balance sheet, bank accounts
-  arOwed: 15347.31,                  // real 2026 open invoices (Xero), ghosts excluded
-  arOverdue: 12918.31,               // past-due portion
-  arNotYetDue: 2429,                 // due week of Nov 10
-  arGhostNote: 'Excludes $24,211 in 18 old Xero ghost invoices (120+ days, already paid or not real).',
+  cashOnHand: 81805,                 // Xero balance sheet, bank accounts
+  arOwed: 15003.01,                  // real 2026 open invoices (Xero), ghosts excluded
+  arOverdue: 1182.70,                // past-due portion
+  arNotYetDue: 13820.31,             // 5 invoices dated Nov 24, due Dec 8 and Dec 24
+  arGhostNote: 'Excludes $23,149 in 17 old Xero ghost invoices (120+ days, already paid or not real).',
   apOwed: 30548.53,                  // invoiced, unpaid vendor bills (Order Tracker)
   apOverdue: 25339.87,               // past-due portion
   apNote: 'Past due: FHC $10,356 · IMP $7,401 · M3 $5,610 (Nov–Dec 2025) · Sky $1,972.',
   goalMoM: 0.05,                     // forecast method: +5%/month stretch goal to push toward
-  arAwaitingCount: 0,                // open (not-yet-due) invoice count — not itemized
-  arOverdueCount: 5,                 // overdue invoice count
-  arOpenTop: [                       // past-due 2026 invoices (from Xero receivables), oldest first
-    {inv:'2170', who:'Ashley Coker',            amt:1182.70, age:75, ghost:false, note:'due Aug 20 · 75 days past due'},
-    {inv:'2192', who:'Frazier Construction',    amt:331.47,  age:41, ghost:false, note:'due Sep 23 · 41 days past due'},
-    {inv:'2201', who:'Hanover Signature Homes', amt:3300.75, age:14, ghost:false, note:'due Oct 20 · 14 days past due'},
-    {inv:'2197', who:'MJV Building Group',      amt:5650.65, age:5,  ghost:false, note:'due Oct 29 · 5 days past due'},
-    {inv:'2198', who:'MJV Building Group',      amt:2452.74, age:5,  ghost:false, note:'due Oct 29 · 5 days past due'},
+  arAwaitingCount: 5,                // open (not-yet-due) invoice count — itemized below
+  arOverdueCount: 1,                 // overdue invoice count
+  arOpenTop: [                       // real 2026 open invoices (from Xero receivables), past due first
+    {inv:'2170', who:'Ashley Coker',               amt:1182.70, age:102, ghost:false, note:'due Aug 20 · 102 days past due'},
+    {inv:'2224', who:'Hines Homes',                amt:4371.50, age:0,   ghost:false, note:'due Dec 8 · not yet due'},
+    {inv:'2221', who:'Hines Homes',                amt:1990.89, age:0,   ghost:false, note:'due Dec 8 · not yet due'},
+    {inv:'2222', who:'Grand Homes North Division', amt:3511.59, age:0,   ghost:false, note:'due Dec 24 · not yet due'},
+    {inv:'2223', who:'Grand Homes North Division', amt:2354.03, age:0,   ghost:false, note:'due Dec 24 · not yet due'},
+    {inv:'2225', who:'Grand Homes North Division', amt:1592.30, age:0,   ghost:false, note:'due Dec 24 · not yet due'},
   ],
-
   // Top payers so far this year (Xero invoices paid in 2026, via the worker)
   lastClosedMonthName: 'October 2026',
   customersLabel: '2026 so far',
   lastMonthCustomers: [
-    {name:'Grand Homes North Division',              amt:190761},
-    {name:'Hines Homes',                             amt:106944},
-    {name:'Trinity Stairs',                          amt:49220},
+    {name:'Grand Homes North Division',              amt:224336},
+    {name:'Hines Homes',                             amt:116828},
+    {name:'Trinity Stairs',                          amt:52171},
     {name:'D.R. Horton Inc. NW Arkansas & Little Rock', amt:39273},
     {name:'Gutman Custom Homes',                     amt:32280},
-    {name:'Martyn Hammer Custom Homes',              amt:29196},
   ],
-
   // Monthly SALES (cash), Jan..Dec. null = no data.
   // 2020–2024 from Eridion's historical table (verified to annual totals). 2025–2026 from Xero (cash).
   yoy: {
@@ -296,7 +294,7 @@ const DATA = {
     2023:[27459.45,20074.63,17686.07,19020.95,32038.42,28305.08,46778.69,25874.67,27355.89,33941.93,23502.07,20577.57],
     2024:[32783.11,32324.72,68312.19,48943.87,62403.35,48149.22,55800.42,25292.17,18986.46,66186.87,23832.76,60840.91],
     2025:[55184.62,68352.97,52234.17,51042.38,70960.77,82000.08,43062.37,27645.28,63132.47,47195.48,45836.80,39536.43],
-    2026:[33119.91,47110.88,56449.01,26343.69,45657.69,73863.28,70835.43,51876.82,77984.46,62412.69,null,null],
+    2026:[33119.91,47110.88,56449.01,26343.69,45657.69,73863.28,70835.43,51876.82,77984.46,72358.29,null,null],
   },
 };
 
