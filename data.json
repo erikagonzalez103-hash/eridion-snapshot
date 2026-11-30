@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-03",
+  "asOf": "2026-11-30",
   "lastMonthName": "October",
-  "lastMonthCollected": 62413,
-  "ytd": 545654,
+  "lastMonthCollected": 72358,
+  "ytd": 555599,
   "ytdPriorYear": 560811,
-  "pacePct": -3,
-  "goalForecast": 679997,
+  "pacePct": -1,
+  "goalForecast": 711351,
   "priorYearTotal": 646184,
-  "arOwed": 15347,
-  "arOverdue": 12918,
+  "arOwed": 15003,
+  "arOverdue": 1183,
   "apOwed": 30549,
   "url": "https://erikagonzalez103-hash.github.io/eridion-snapshot/"
 }
